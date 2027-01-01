@@ -170,7 +170,7 @@ if ("IntersectionObserver" in window) {
 /* ---------- Navegación activa ---------- */
 const navLinks = $$(".nav a");
 const sections = navLinks
-  .map((link) => document.querySelector(link.getAttribute("href")))
+  .map((link) => { const h = link.getAttribute("href"); return h && h.startsWith("#") ? document.querySelector(h) : null; })
   .filter(Boolean);
 
 if ("IntersectionObserver" in window && sections.length) {
@@ -291,15 +291,17 @@ function stepLightbox(dir) {
   renderLightbox();
 }
 
-$$(".project-media").forEach((btn) => {
+$$(".project-media[data-project]").forEach((btn) => {
   btn.addEventListener("click", () => openLightbox(Number(btn.dataset.project)));
 });
-lbClose.addEventListener("click", closeLightbox);
-lbPrev.addEventListener("click", () => stepLightbox(-1));
-lbNext.addEventListener("click", () => stepLightbox(1));
+if (lightbox) {
+  lbClose.addEventListener("click", closeLightbox);
+  lbPrev.addEventListener("click", () => stepLightbox(-1));
+  lbNext.addEventListener("click", () => stepLightbox(1));
+}
 
 document.addEventListener("keydown", (e) => {
-  if (!lightbox.classList.contains("is-open")) {
+  if (!lightbox || !lightbox.classList.contains("is-open")) {
     if (e.key === "Escape" && menuOpen) setMenu(false);
     return;
   }
@@ -326,3 +328,23 @@ document.addEventListener("keydown", (e) => {
 window.addEventListener("resize", () => {
   if (window.innerWidth > 1100 && menuOpen) setMenu(false);
 });
+
+/* ---------- Formulario de contacto: compone el mensaje de WhatsApp ---------- */
+const contactForm = $("#contactForm");
+if (contactForm) {
+  contactForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = $("#cfName").value.trim();
+    const type = $("#cfType").value;
+    const msg = $("#cfMsg").value.trim();
+    const error = $("#cfError");
+    if (!name || !msg) {
+      error.hidden = false;
+      (!name ? $("#cfName") : $("#cfMsg")).focus();
+      return;
+    }
+    error.hidden = true;
+    const text = `Hola Fiorella ✳, soy ${name}. Me interesa: ${type}. ${msg}`;
+    window.open(`https://wa.me/51902452891?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  });
+}
