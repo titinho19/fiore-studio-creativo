@@ -1,6 +1,6 @@
 # Fiore Studio Creativo — Web
 
-Sitio de una sola página (HTML, CSS y JavaScript, sin dependencias ni build) para **Fiorella Rospigliosi · Fiore Studio Creativo**, diseñadora de interiores en Lima, Perú.
+Sitio multipágina (HTML, CSS y JavaScript, sin dependencias ni build): Inicio, Proyectos, Servicios, Sobre mí y Contacto, con navegación compartida para **Fiorella Rospigliosi · Fiore Studio Creativo**, diseñadora de interiores en Lima, Perú.
 
 ## Ver el sitio
 
@@ -16,7 +16,11 @@ Luego visita `http://localhost:8080`.
 
 ```
 site/
-├── index.html          # Todo el contenido de la página
+├── index.html          # Inicio: hero, destacados, servicios, proceso, testimonios
+├── proyectos.html      # Portafolio completo con filtros y lightbox
+├── servicios.html      # Servicios, proceso, Aliada Creativa, cursos y FAQ
+├── sobre-mi.html       # Sobre Fiorella y testimonios
+├── contacto.html       # Formulario que compone el mensaje de WhatsApp + FAQ
 ├── assets/
 │   ├── styles.css      # Estilos, animaciones y responsive
 │   ├── app.js          # Enlaces, filtros, lightbox, menú, animaciones
